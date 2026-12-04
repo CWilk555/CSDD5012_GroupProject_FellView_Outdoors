@@ -31,13 +31,7 @@ class CustomerRecords:
         self.customers.append(new_customer)
         return new_customer
 
-#test code
-#records = CustomerRecords()
-#c1 = records.add_customer("Gary", "Graham", "gg@gmail.com", "2 Gary Lane", "01912376617")
-#c2 = records.add_customer("Sarah", "Smith", "ss@gmail.com", "5 Fell Road", "07700900123")
-#print(c1)
-#print(c2)
-#print(len(records.customers))
+
 
 
 
