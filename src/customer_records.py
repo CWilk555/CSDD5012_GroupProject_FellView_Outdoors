@@ -18,9 +18,26 @@ class Customer:
         return '{} {}'.format(self.first_name, self.last_name)
 
     def __str__(self):
-        return f"ID {self.customer_id}: {self.first_name} ' ' {self.last_name} - {self.email} - {self.contact_no}"
+        return f"ID {self.customer_id}: {self.first_name}  {self.last_name} - {self.email} -{self.address} - {self.contact_no}"
 
 
+class CustomerRecords:
+
+    def __init__(self):
+        self.customers = []
+
+    def add_customer(self, first_name, last_name, email, address, contact_no):
+        new_customer = Customer(first_name, last_name, email, address, contact_no)
+        self.customers.append(new_customer)
+        return new_customer
+
+#test code
+#records = CustomerRecords()
+#c1 = records.add_customer("Gary", "Graham", "gg@gmail.com", "2 Gary Lane", "01912376617")
+#c2 = records.add_customer("Sarah", "Smith", "ss@gmail.com", "5 Fell Road", "07700900123")
+#print(c1)
+#print(c2)
+#print(len(records.customers))
 
 
 
