@@ -2,15 +2,17 @@
 """Entry point for the FellView Outdoors Equipment Hire.
 Shows the main menu and passes the users choices to the classes in the src package."""
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
-    
+from src.equipment_records import EquipmentRecords,InvalidEquipmentError  
 
 
 def main():
     """Runs the main menu until the user chooses to exit."""
     records = CustomerRecords()
+    equipment_records = EquipmentRecords()
 
     while True:
         print("\n1. Add customer")
+        print("\n2. Add equipment")
         print("0. Exit")
         choice = input("Choose an option: ")
 
@@ -52,6 +54,48 @@ def main():
             print("Added:", new_customer)
                 
 
+        
+        elif choice == "2":
+            # Ask for equipment details and validate each input.
+            while True:
+                try:
+                    name = input("Equipment name: ")
+
+                    daily_rate = input("Daily hire rate (£): ")
+
+                    equipment_type = input("Equipment type: ")
+
+                    # Store type-specific attributes.
+                    attributes = {}
+
+                    while True:
+                        attribute_name = input(
+                            "Attribute name (or press Enter to finish): "
+                        )
+
+                        if not attribute_name:
+                            break
+
+                        attribute_value = input(
+                            f"{attribute_name}: "
+                        )
+
+                        attributes[attribute_name] = attribute_value
+
+                    new_equipment = equipment_records.add_equipment(
+                        name,
+                        daily_rate,
+                        equipment_type,
+                        attributes
+                    )
+
+                    print("Added:", new_equipment)
+                    break
+
+                except InvalidEquipmentError as e:
+                    print("Error:", e)
+                    print("Please try again.")
+                    
         elif choice == "0":
             break
         else:
