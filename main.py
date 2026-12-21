@@ -106,22 +106,24 @@ def main():
                 print("What type of information would you like to view?")
                 print("1 for customer records")
                 print("2 for equipment records")
-                leave_menu = input("Press Q to exit to main menu: ")
-                if leave_menu.lower() != "q":
-                    
-                    record_choice = input("Select a record type: ")
+                #loop allows user to leave if so desired
+                record_choice = input("Enter desired option or press q to exit to main menu: ")
+                if record_choice.lower() != "q":
+                    #Lets user pick what information they want to see
                     if record_choice == "1":
                         print("Customer Records")
                         print("1 for a list of ID's and the number of records")
                         print("2 to search for an individual record by ID")
                         print("3 to search for a record by name")
-    
+                        
+                        #This search allows the user to see the total members and their ID's'
                         search_option = input("What would you like to search for: ")
                         if search_option == "1":
                             print("Total customers: ", len(records.customers))
                             for customer in records.customers:
-                                print(customer.customer_id)
+                                print(f"ID :{customer.customer_id}")
     
+                        #THis search allows the user to enter a customers ID and retrieve their info
                         elif search_option == "2":
                             search_query = input("Enter the customer ID: ")
                             for customer in records.customers:
@@ -130,29 +132,33 @@ def main():
                                     break
                             else:
                                 print("Customer not found") 
-    
+                        
+                        #This allows a name search for the same info as above.
                         elif search_option == "3":
                             search_query = input("Enter the name of the customer you'd like to search: ").strip().lower()
                             for customer in records.customers:
-                                if search_query == customer.fullname().lower():
+                                if search_query and search_query in customer.fullname().lower(): #This line allows for partial name search but disallows simple white space
                                     print(f"Name match: {customer}")
-                                    break
+                            
                             else:
                                 print("Customer not found")
                                 
+                    #This section allows for the user to see all equipment info
                     if record_choice == "2":
                         print("Equipment Records")
                         print("1 for a list of ID's and the number of records")
                         print("2 to search for an individual record by ID")
                         print("3 to search for a record by name")
     
+                        
                         search_option = input("What would you like to search for: ")
+                        #prints total equipnebt and a list of ID's'
                         if search_option == "1":
                             print(f"Total Equipment: {len(equipment_records.equipment)}")
                             for equipment in equipment_records.equipment.values():
                                 print(equipment.equipment_id)
                                 
-
+                        #Allows for an ID search which returns all Equipment info
                         elif search_option == "2":
                             search_query = input("Enter the Equipment ID: ").strip().upper()
                             try:
@@ -161,17 +167,18 @@ def main():
                                 break
                             except InvalidEquipmentError as error:
                                 print(error)
-
+                        #Allows a partial name or full name search that returns all equipment that matches
                         elif search_option == "3":
                             search_query = input("Enter the name of the equipment type you'd like to search: ").strip().lower()
                             for equipment in equipment_records.equipment :
-                                if search_query == equipment.name.strip().lower():
+                                if search_query and search_query in equipment.name.strip().lower():
                                     print(f"Name match: {equipment}")
-                                    break
+                                    
                             else:
                                 print("equipment not found")
-
-                elif leave_menu.lower() == "q":
+                                
+                #ends the viewing loop at will
+                elif record_choice.lower() == "q":
                     choosing = False
 
         elif choice == "0":
