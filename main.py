@@ -1,4 +1,4 @@
-
+    
 """Entry point for the FellView Outdoors Equipment Hire.
 Shows the main menu and passes the users choices to the classes in the src package."""
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
@@ -13,6 +13,7 @@ def main():
     while True:
         print("\n1. Add customer")
         print("\n2. Add equipment")
+        print("\n3. View Records")
         print("0. Exit")
         choice = input("Choose an option: ")
 
@@ -96,6 +97,46 @@ def main():
                     print("Error:", e)
                     print("Please try again.")
                     
+        elif choice == "3":
+			#Option allows for viewing of equipment information - amount in stock and type
+			#and can display customer records, i.e names and number of customers.
+            choosing = True
+            while choosing == True:
+				
+                print("What type of information would you like to view?")
+                print("1 for customer records")
+                print("2 for equipment records")
+                record_choice = input("Select a record type: ")
+                if record_choice == "1":
+                    print("Customer Records")
+                    print("1 for a list of ID's and the number of records")
+                    print("2 to search for an individual record by ID")
+                    print("3 to search for a record by name")
+
+                    search_option = input("What would you like to search for: ")
+                    if search_option == "1":
+                        print("Total customers: ", len(records.customers))
+                        for customer in records.customers:
+                            print(customer.customer_id)
+
+                    elif search_option == "2":
+                        search_query = input("Enter the customer ID: ")
+                        for customer in records.customers:
+                            if search_query == str(customer.customer_id):
+                                print(f"ID match: {customer}")
+                                break
+                        else:
+                            print("Customer not found")	
+
+                    elif search_option == "3":
+                        search_query = input("Enter the name of the customer you'd like to search: ").strip().lower()
+                        for customer in records.customers:
+                            if search_query == customer.fullname().lower():
+                                print(f"Name match: {customer}")
+                                break
+                        else:
+                            print("Customer not found")	
+
         elif choice == "0":
             break
         else:
