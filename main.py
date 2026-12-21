@@ -121,7 +121,7 @@ def main():
                         if search_option == "1":
                             print("Total customers: ", len(records.customers))
                             for customer in records.customers:
-                                print(f"ID :{customer.customer_id}")
+                                print(f"ID:{customer.customer_id}")
     
                         #THis search allows the user to enter a customers ID and retrieve their info
                         elif search_option == "2":
@@ -136,12 +136,15 @@ def main():
                         #This allows a name search for the same info as above.
                         elif search_option == "3":
                             search_query = input("Enter the name of the customer you'd like to search: ").strip().lower()
+                            found = False
                             for customer in records.customers:
                                 if search_query and search_query in customer.fullname().lower(): #This line allows for partial name search but disallows simple white space
                                     print(f"Name match: {customer}")
-                            
-                            else:
+                                    found = True
+                            if not found:
                                 print("Customer not found")
+                            else:
+                                print("No more matches")
                                 
                     #This section allows for the user to see all equipment info
                     if record_choice == "2":
@@ -169,13 +172,17 @@ def main():
                                 print(error)
                         #Allows a partial name or full name search that returns all equipment that matches
                         elif search_option == "3":
+                            found = False
                             search_query = input("Enter the name of the equipment type you'd like to search: ").strip().lower()
                             for equipment in equipment_records.equipment :
                                 if search_query and search_query in equipment.name.strip().lower():
                                     print(f"Name match: {equipment}")
-                                    
+                                    found = True
+                            
+                            if not found:
+                                print("Equipment not foun")
                             else:
-                                print("equipment not found")
+                                print("No more matches")
                                 
                 #ends the viewing loop at will
                 elif record_choice.lower() == "q":
