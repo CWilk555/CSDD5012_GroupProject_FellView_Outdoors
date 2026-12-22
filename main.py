@@ -180,7 +180,7 @@ def main():
                                     found = True
                             
                             if not found:
-                                print("Equipment not foun")
+                                print("Equipment not found")
                             else:
                                 print("No more matches")
                                 
