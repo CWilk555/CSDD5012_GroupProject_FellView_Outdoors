@@ -1,6 +1,6 @@
 Meeting 1- (18/11/2026)
-Participants- Ellis, Craig, (Dom AWAY)
-Discussion- Together we discussed the Fell View Outdoors brief, discovering the equipment hire company based in the Lake District have asked us as a project team to design and build a prototype Rental Management System equipment like kayaks, tents bikes and climbing gear. 
+Participants: Ellis, Craig, (Dom AWAY)
+Discussion: Together we discussed the Fell View Outdoors brief, discovering the equipment hire company based in the Lake District have asked us as a project team to design and build a prototype Rental Management System equipment like kayaks, tents bikes and climbing gear. 
 They have requested, this system must manage customer records, and handle bookings, including availability checking.The overall requirements for the Fell View Rental Management systems during this project will be developed and explored through a series of detail user stories. 
 Together we understand the acceptance criterea layed out before us inlcuding all relevant sprints, logs and testing.
 
@@ -11,3 +11,14 @@ Discussion: Discussed progress on code. Discussed potential changes, and what ta
 meeting 3- (22/12/26)
 participants: Ellis, Dom, (Craig AWAY)
 Discussion: Discussed task division, how tasks would be carried out, code structure, and future progress
+
+Meeting 4- (23/12/26)
+Participants: Ellis, Craig, Dom
+Discussion: Divided up tasks - Viewing to Dom, Create Booking to Ellis, Cancel booking to Craig. 
+Planned out code Structure:
+  - Customer ID stored in Booking attribute to link customer to booking
+  - New booking class made
+  - Equipment ID stored in Booking attribute to link customer to booking
+  - Viewing of booking to be implemented with similar options to viewing of customer and equipment
+  - New additions to customer and equipment viewing to include availability and whehter customer has booking or not
+These are the key points discussed in this meeting.
