@@ -3,12 +3,14 @@
 Shows the main menu and passes the users choices to the classes in the src package."""
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
 from src.equipment_records import EquipmentRecords,InvalidEquipmentError  
+from src.booking_records import BookingRecords, InvalidBookingError
 
 
 def main():
     """Runs the main menu until the user chooses to exit."""
     records = CustomerRecords()
     equipment_records = EquipmentRecords()
+    booking_records = BookingRecords(records, equipment_records)
 
     while True:
         print("\n1. Add customer")
@@ -187,6 +189,30 @@ def main():
                 #ends the viewing loop at will
                 elif record_choice.lower() == "q":
                     choosing = False
+
+
+            elif choice == "4":
+    try:
+        customer_id = int(input("Customer ID: "))
+        equipment_id = input("Equipment ID: ").strip().upper()
+
+        start_date = input("Start date (YYYY-MM-DD): ")
+        end_date = input("End date (YYYY-MM-DD): ")
+
+        new_booking = booking_records.add_booking(
+            customer_id,
+            equipment_id,
+            start_date,
+            end_date
+        )
+
+        print("Booking added:", new_booking)
+
+    except ValueError:
+        print("Customer ID must be a number.")
+
+    except InvalidBookingError as error:
+        print("Error:", error)
 
         elif choice == "0":
             break
