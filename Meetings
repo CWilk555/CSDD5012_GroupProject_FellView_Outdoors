@@ -22,3 +22,7 @@ Planned out code Structure:
   - Viewing of booking to be implemented with similar options to viewing of customer and equipment
   - New additions to customer and equipment viewing to include availability and whehter customer has booking or not
 These are the key points discussed in this meeting.
+
+Sub-Meeting 1 (27/12/26)
+Participants: Craig, Dom
+Discussion: Decided that booking cancelling logic would be in both the booking viewing section and also in a dedicated section.
