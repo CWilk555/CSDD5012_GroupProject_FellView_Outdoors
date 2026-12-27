@@ -191,28 +191,28 @@ def main():
                     choosing = False
 
 
-            elif choice == "4":
-    try:
-        customer_id = int(input("Customer ID: "))
-        equipment_id = input("Equipment ID: ").strip().upper()
+        elif choice == "4":
+            try:
+                customer_id = int(input("Customer ID: "))
+                equipment_id = input("Equipment ID: ").strip().upper()
 
-        start_date = input("Start date (YYYY-MM-DD): ")
-        end_date = input("End date (YYYY-MM-DD): ")
+                start_date = input("Start date (YYYY-MM-DD): ")
+                end_date = input("End date (YYYY-MM-DD): ")
 
-        new_booking = booking_records.add_booking(
-            customer_id,
-            equipment_id,
-            start_date,
-            end_date
-        )
+                new_booking = booking_records.add_booking(
+                    customer_id,
+                    equipment_id,
+                    start_date,
+                    end_date
+                )
 
-        print("Booking added:", new_booking)
+                print("Booking added:", new_booking)
 
-    except ValueError:
-        print("Customer ID must be a number.")
+            except ValueError:
+                print("Customer ID must be a number.")
 
-    except InvalidBookingError as error:
-        print("Error:", error)
+            except InvalidBookingError as error:
+                print("Error:", error)
 
         elif choice == "0":
             break
