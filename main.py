@@ -16,6 +16,9 @@ def main():
         print("\n1. Add customer")
         print("\n2. Add equipment")
         print("\n3. View Records")
+        print("\n4. Create Booking")
+        print("\n5. Cancel Booking")
+        print("\n6. View Booking")
         print("0. Exit")
         choice = input("Choose an option: ")
 
