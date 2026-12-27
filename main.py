@@ -276,7 +276,43 @@ def main():
                         elif not booking_found:
                             print("No bookings found")
                         
+                    if search_option == "3":
+                        print("Search by equipment ID")
+                        #THis section allows the user to search for a booking via equipment ID
+                        search_query = input("Enter the equipment ID: ")
+                        found = False #boolean allows the whole dataset to be searched
+                        for booking in booking_records.bookings.values():
+                            
+                            if search_query == str(booking.equipment_id):
+                                print(f"ID match: {booking}")
+                                found = True
+                        if not found:
+                            print("No Booking found")
+
+                    if search_option == "4":
+                        print("search by equipment name")
+                        equipment_found = False
+                        booking_found = False
+                        search_query = input("Enter the name of the equipment which bookings you want to see: ").strip().lower()
+                        #same as the loop for the customer name search just for the equipment name.
+                        for equipment in equipment_records.equipment.values():
+                            if search_query and search_query in equipment.name.strip().lower():
+                                equipment_found = True
+                                
+                                for booking in booking_records.bookings.values():
+                                    if booking.equipment_id == equipment.equipment_id:
+                                        print(booking)
+                                        booking_found = True
                         
+                        if not equipment_found:
+                            print("No name match found")
+                            
+                        elif not booking_found:
+                            print("No bookings found")
+                            
+                elif search_option.lower().strip() == "q":
+                    break        
+                
         elif choice == "0":
             break
         else:
