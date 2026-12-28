@@ -3,7 +3,7 @@
 Shows the main menu and passes the users choices to the classes in the src package."""
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
 from src.equipment_records import EquipmentRecords,InvalidEquipmentError  
-from src.booking_records import BookingRecords, InvalidBookingError
+from src.booking_records import BookingRecords, InvalidBookingError, validate_booking_date
 
 
 def main():
@@ -16,6 +16,9 @@ def main():
         print("\n1. Add customer")
         print("\n2. Add equipment")
         print("\n3. View Records")
+        print("\n4. Create Booking")
+        print("\n5. Cancel Booking")
+        print("\n6. View Booking")
         print("0. Exit")
         choice = input("Choose an option: ")
 
@@ -213,7 +216,147 @@ def main():
 
             except InvalidBookingError as error:
                 print("Error:", error)
+        
+        #This option allows all bookings to be viewed. Its separate from the equipment and customer
+        #as this section is dedictaed to bookings so the Menus dont get cluttered.
+        elif choice == "6":
+            #Added a menu similar to other viewing section where user can search by ID, Name, Equipment
+            #Also equipment type, ID, Booking dates, etc.
+            choosing = True
+            while choosing == True:
+                print("How would you like to find a booking?")
+                print("1 for customer ID")
+                print("2 for customer name")
+                print("3 for equipment ID")
+                print("4 for equipment name")
+                print("5 for booking ID")
+                print("6 for booking dates")
+                print("7 for list of all booking IDs, and the total number of bookings.")
+                #loop allows user to leave if so desired
+                search_option = input("Enter desired option or press q to exit to main menu: ")
+                if search_option.lower() != "q":
+                    #Lets user pick what information they want to see
+                    if search_option == "7":
+                        print("Total Bookings: ", len(booking_records.bookings))
+                        for booking in booking_records.bookings.values():
+                                print(f"ID:{booking.booking_id}")
+                        
+                    if search_option == "1":
+                        print("Search by customer ID")
+                        #THis section allows the user to search for a booking via customer ID
+                        search_query = input("Enter the customer ID: ")
+                        found = False #boolean allows the whole dataset to be searched
+                        for booking in booking_records.bookings.values():
+                            
+                            if search_query == str(booking.customer_id):
+                                print(f"ID match: {booking}")
+                                found = True
+                        if not found:
+                            print("No Booking found")
+                        
+                    if search_option == "2":
+                        print("search by customer name")
+                        customer_found = False
+                        booking_found = False
+                        search_query = input("Enter the name of the customer whose bookings youd like to view: ").strip().lower()
+                        #The loop underneath takes the input of the customer name and iterates through the customer records to find the ID
+                        #associated with that customer name. It then searches through all of the bookings and prints those with a customer id that matches
+                        for customer in records.customers:
+                            if search_query and search_query in customer.fullname().lower().strip():
+                                customer_found = True
+                                
+                                for booking in booking_records.bookings.values():
+                                    if booking.customer_id == customer.customer_id:
+                                        print(booking)
+                                        booking_found = True
+                        
+                        if not customer_found:
+                            print("No name match found")
+                            
+                        elif not booking_found:
+                            print("No bookings found")
+                        
+                    if search_option == "3":
+                        print("Search by equipment ID")
+                        #THis section allows the user to search for a booking via equipment ID
+                        search_query = input("Enter the equipment ID: ")
+                        found = False #boolean allows the whole dataset to be searched
+                        for booking in booking_records.bookings.values():
+                            
+                            if search_query == str(booking.equipment_id):
+                                print(f"ID match: {booking}")
+                                found = True
+                        if not found:
+                            print("No Booking found")
 
+                    if search_option == "4":
+                        print("search by equipment name")
+                        equipment_found = False
+                        booking_found = False
+                        search_query = input("Enter the name of the equipment which bookings you want to see: ").strip().lower()
+                        #same as the loop for the customer name search just for the equipment name.
+                        for equipment in equipment_records.equipment.values():
+                            if search_query and search_query in equipment.name.strip().lower():
+                                equipment_found = True
+                                
+                                for booking in booking_records.bookings.values():
+                                    if booking.equipment_id == equipment.equipment_id:
+                                        print(booking)
+                                        booking_found = True
+                        
+                        if not equipment_found:
+                            print("No name match found")
+                            
+                        elif not booking_found:
+                            print("No bookings found")
+                            
+                    if search_option == "5":
+                        print("search by booking ID")
+                        #THis section allows the user to search for a booking via booking ID
+                        search_query = input("Enter the booking ID: ")
+                        found = False #boolean allows the whole dataset to be searched
+                        for booking in booking_records.bookings.values():
+                            
+                            if search_query == str(booking.booking_id):
+                                print(f"ID match: {booking}")
+                                found = True
+                        if not found:
+                            print("No Booking found")
+                    
+                    if search_option == "6":
+                        print("Search by Booking Dates")
+                        start_date = input("Enter the starting date, YYYY-MM-DD, or press enter to skip: ").strip()
+                        if start_date:
+                            start_date = validate_booking_date(start_date, "Start_date")
+                        end_date = input("Enter the ending date, YYYY-MM-DD, or press enter to skip: ").strip()
+                        if end_date:
+                            end_date = validate_booking_date(end_date, "end_date")
+                        if end_date and start_date and end_date < start_date:
+                            raise InvalidBookingError("End date cannot be before start date")
+                        
+                        found = False
+                        for booking in booking_records.bookings.values():
+                            if start_date and end_date:
+                                if start_date <= booking.start_date and booking.end_date <= end_date:
+                                    print(booking)
+                                    found = True
+                            
+                            elif start_date:
+                                if start_date <= booking.start_date:
+                                    print(booking)
+                                    found = True
+                            
+                            elif end_date:
+                                if end_date >= booking.end_date:
+                                    print(booking)
+                                    found = True
+                        if not found:
+                            print("Booking not found")
+                                
+                elif search_option.lower().strip() == "q":
+                    break        
+                
+                
         elif choice == "0":
             break
         else:
