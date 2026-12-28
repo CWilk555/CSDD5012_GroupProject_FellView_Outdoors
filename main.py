@@ -4,7 +4,7 @@ Shows the main menu and passes the users choices to the classes in the src packa
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
 from src.equipment_records import EquipmentRecords,InvalidEquipmentError  
 from src.booking_records import BookingRecords, InvalidBookingError, validate_booking_date
-from src.viewing import customer_id_search
+from src.viewing import customer_id_search, customer_name_search, equipment_id_search, equipment_name_search, booking_customer_id_search, booking_customer_name_search, booking_equipment_id_search, booking_equipment_name_search, booking_dates_search, booking_id_search
 
 def main():
     """Runs the main menu until the user chooses to exit."""
