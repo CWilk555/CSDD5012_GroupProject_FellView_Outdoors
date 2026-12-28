@@ -3,7 +3,7 @@
 Shows the main menu and passes the users choices to the classes in the src package."""
 from src.customer_records import CustomerRecords, InvalidCustomerError, validate_name, validate_email, validate_address, validate_contact_no
 from src.equipment_records import EquipmentRecords,InvalidEquipmentError  
-from src.booking_records import BookingRecords, InvalidBookingError
+from src.booking_records import BookingRecords, InvalidBookingError, validate_booking_date
 
 
 def main():
@@ -310,8 +310,52 @@ def main():
                         elif not booking_found:
                             print("No bookings found")
                             
+                    if search_option == "5":
+                        print("search by booking ID")
+                        #THis section allows the user to search for a booking via booking ID
+                        search_query = input("Enter the booking ID: ")
+                        found = False #boolean allows the whole dataset to be searched
+                        for booking in booking_records.bookings.values():
+                            
+                            if search_query == str(booking.booking_id):
+                                print(f"ID match: {booking}")
+                                found = True
+                        if not found:
+                            print("No Booking found")
+                    
+                    if search_option == "6":
+                        print("Search by Booking Dates")
+                        start_date = input("Enter the starting date, YYYY-MM-DD, or press enter to skip: ").strip()
+                        if start_date:
+                            start_date = validate_booking_date(start_date, "Start_date")
+                        end_date = input("Enter the ending date, YYYY-MM-DD, or press enter to skip: ").strip()
+                        if end_date:
+                            end_date = validate_booking_date(end_date, "end_date")
+                        if end_date and start_date and end_date < start_date:
+                            raise InvalidBookingError("End date cannot be before start date")
+                        
+                        found = False
+                        for booking in booking_records.bookings.values():
+                            if start_date and end_date:
+                                if start_date <= booking.start_date and booking.end_date <= end_date:
+                                    print(booking)
+                                    found = True
+                            
+                            elif start_date:
+                                if start_date <= booking.start_date:
+                                    print(booking)
+                                    found = True
+                            
+                            elif end_date:
+                                if end_date >= booking.end_date:
+                                    print(booking)
+                                    found = True
+                        if not found:
+                            print("Booking not found")
+                                
                 elif search_option.lower().strip() == "q":
                     break        
+                
                 
         elif choice == "0":
             break
