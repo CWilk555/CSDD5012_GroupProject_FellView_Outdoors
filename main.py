@@ -190,9 +190,20 @@ def main():
 
             except InvalidBookingError as error:
                 print("Error:", error)
+
+        elif choice == "5":
+            #This option allows bookings to be cancelled, currently just by id. Uses Observer pattern between
+            #Bookings and Equipment
+            try:
+                booking_id = input("Input Booking ID (e.g BK001): ")
+                cancelled = booking_records.cancel_booking(booking_id)
+                print("Booking cancelled:", cancelled)
+
+            except InvalidBookingError as error:
+                print("Error:", error)
         
         #This option allows all bookings to be viewed. Its separate from the equipment and customer
-        #as this section is dedictaed to bookings so the Menus dont get cluttered.
+        #as this section is dedicated to bookings so the Menus dont get cluttered.
         elif choice == "6":
             #Added a menu similar to other viewing section where user can search by ID, Name, Equipment
             #Also equipment type, ID, Booking dates, etc.
