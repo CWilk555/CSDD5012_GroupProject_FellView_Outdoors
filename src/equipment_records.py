@@ -53,6 +53,12 @@ class Equipment:
             f"Available: {self.available}"
         )
 
+    def update(self, booking):
+        """Called by a booking when it changes, frees this equipment if booking was cancelled"""
+        if booking.status == "Cancelled":
+            self.available = True
+
+            
 class EquipmentRecords:
     """Manages the equipment catalogue."""
 

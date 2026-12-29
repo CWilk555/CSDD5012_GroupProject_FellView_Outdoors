@@ -41,6 +41,7 @@ class Booking:
         self.start_date = start_date
         self.end_date = end_date
         self.status = "Confirmed"
+        self.observers = []            
 
     def __str__(self):
         """Returns the booking details as a readable string."""
@@ -53,6 +54,21 @@ class Booking:
             f"End Date: {self.end_date}, "
             f"Status: {self.status}"
         )
+
+    def attach(self,observer):
+        """Adds observers that want to be updated about change"""
+        self.observers.append(observer)
+
+    def notify(self):
+        """Tells observers that cancellation happened"""
+        for observer in self.observers:
+            observer.update(self)
+
+    def cancel(self):
+        """Cancellation, state changes, an notifies all observers"""
+        self.status = "Cancelled"
+        self.notify()
+    
 
 
 class BookingRecords:
@@ -111,6 +127,10 @@ class BookingRecords:
             end_date
         )
 
+        # Observer pattern: the equipment is notified when this booking changes
+        equipment = self.equipment_records.get_equipment(equipment_id)
+        new_booking.attach(equipment)
+
         # Store the new booking in the records dictionary.
         self.bookings[booking_id] = new_booking
         self.next_id += 1
@@ -124,4 +144,16 @@ class BookingRecords:
             raise InvalidBookingError("Booking not found.")
 
         return self.bookings[booking_id]
+
+    def cancel_booking(self, booking_id):
+        """Cancels a booking by ID. Raises InvalidBookingError if not found or already cancelled"""
+        booking_id = booking_id.upper().strip()
+        booking = self.get_booking(booking_id)
+
+        if booking.status == "Cancelled":
+            raise InvalidBookingError("Booking is already cancelled")
+        
+        booking.cancel()
+
+        return booking
 
