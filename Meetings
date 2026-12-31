@@ -26,3 +26,7 @@ These are the key points discussed in this meeting.
 Sub-Meeting 1 (27/12/26)
 Participants: Craig, Dom
 Discussion: Decided that booking cancelling logic would be in both the booking viewing section and also in a dedicated section.
+
+Meeting 5 (31/12/26):
+Participants: ALL
+Discussion: Discussed refactoring code, discussed sprint 3. Discussed pytest and unittest. Discussed next steps. 
